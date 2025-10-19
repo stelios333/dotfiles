@@ -1,0 +1,147 @@
+{
+  "layer": "top",
+  "position": "top",
+  "autohide": true,
+  "autohide-blocked": false,
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  /* === Modules Order === */
+  "modules-left": [
+    "custom/archicon",
+    "clock",
+    "cpu",
+    "memory",
+    "disk",
+    "temperature"
+  ],
+  "modules-center": [
+    "sway/workspaces"
+  ],
+  "modules-right": [
+    "wlr/taskbar",
+    "idle_inhibitor",
+		"custom/clipboard",
+		"tray",
+    "pulseaudio/slider",
+    "pulseaudio",
+    "network",
+    "sway/language"
+  ],
+  /* === Modules Left === */
+  "custom/archicon": {
+    "format": "",
+    "on-click": "wofi --show drun",
+    "tooltip": false
+  },
+  "clock": {
+    "timezone": "Europe/Athens",
+    "format": "{:%I:%M  %d/%m}",
+    "tooltip-format": "{calendar}",
+    "calendar": {
+      "mode": "month"
+    }
+  },
+  "cpu": {
+    "format": "{usage}% ",
+    "tooltip": true,
+    "tooltip-format": "CPU usage: {usage}%\nNúcleos: {cores}"
+  },
+  "memory": {
+    "format": "{}% 󰍛",
+    "tooltip": true,
+    "tooltip-format": "RAM usage: {used} / {total} ({percentage}%)"
+  },
+  "disk": {
+    "format": "{percentage_free}% ",
+    "tooltip": true,
+    "tooltip-format": "Storage space: {free} / {total} ({percentage_free}%)"
+  },
+  "temperature": {
+    "format": "{temperatureC}°C {icon}",
+    "tooltip": true,
+    "tooltip-format": "Temperature: {temperatureC}°C\nCritical > 80°C",
+    "format-icons": [
+      ""
+    ]
+  },
+  /* === Modules Center === */
+  "sway/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "active": ""
+    },
+    "persistent-workspaces": {
+      "*": 2
+    },
+    "disable-scroll": true,
+    "all-outputs": true,
+    "show-special": true
+  },
+  /* === Modules Right === */
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "all-outputs": true,
+    "active-first": true,
+    "tooltip-format": "{name}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "ignore-list": [
+      "rofi"
+    ]
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "",
+      "deactivated": ""
+    }
+  },
+	"tray": {
+		"icon-size": 21,
+		"spacing": 10
+	},
+  "pulseaudio/slider": {
+    "format": "{volume}%",
+    "format-muted": " MUTE",
+    "step": 5,
+    "tooltip": false
+  },
+  "pulseaudio": {
+    "format": "{volume}% {icon}",
+    "format-muted": "󰝟 {format_source}",
+    "format-icons": {
+      "default": [
+        "",
+        ""
+      ]
+    },
+		"on-click": "pavucontrol"
+  },
+	"custom/clipboard": {
+    "format": "",  // Icon (or use "{}" for dynamic text, e.g., recent snippet preview)
+    "interval": "once",  // Run once on load
+    "return-type": "json",  // Optional: For advanced formatting
+    "on-click": "cliphist list | wofi --dmenu | cliphist decode | wl-copy && pkill -RTMIN+9 waybar",
+    "on-click-right": "cliphist list | wofi --dmenu | cliphist delete && pkill -RTMIN+9 waybar",  // Right-click to delete
+    "on-click-middle": "rm -f ~/.cache/cliphist/db && pkill -RTMIN+9 waybar"  // Middle-click to clear all
+	},
+  "network": {
+    "format": "{ifname}",
+    "format-ethernet": "{ifname} 󰈀",
+    "format-disconnected": " ",
+    "tooltip-format": " {ifname} via {gwaddr}",
+    "tooltip-format-ethernet": " {ifname} {ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+		"on-click": "nm-connection-editor",
+    "max-length": 50
+  },
+  "sway/language": {
+    "format": "{} ",
+    "on-click": "swaymsg input type:keyboard xkb_switch_layout next",
+    "format-es": "GR",
+    "format-en": "ENG"
+  },
+
+}
